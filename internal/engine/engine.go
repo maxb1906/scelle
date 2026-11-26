@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/maxb1906/scelle/internal/collect"
+	"github.com/maxb1906/scelle/internal/ntfs"
 	"github.com/maxb1906/scelle/internal/report"
 	"github.com/maxb1906/scelle/internal/seal"
 	"github.com/maxb1906/scelle/internal/timeline"
@@ -155,6 +156,7 @@ func Run(ctx context.Context, req Request, progress func(collect.Progress)) (*Ou
 	}
 	opts := collect.Options{Profile: req.Profile, Window: req.Window, Start: start, Elevated: elevated, Timeout: req.Timeout}
 	statuses := collect.Run(ctx, sess, cs, opts, progress)
+	ntfs.CloseVolumes()
 
 	// Host information (system collector) with a portable fallback.
 	host, found := collect.HostFrom(sess.Shared())
