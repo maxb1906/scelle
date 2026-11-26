@@ -227,7 +227,7 @@ func cmdCollect(args []string) (int, error) {
 		return 1, err
 	}
 	req := engine.Request{OutDir: *out, Profile: prof, Window: win, Timeout: *timeout,
-		Case: seal.CaseInfo{Number: *caseN, Operator: *op, Reason: *reason},
+		Case:              seal.CaseInfo{Number: *caseN, Operator: *op, Reason: *reason},
 		ForceSystemVolume: *force, Mode: "cli"}
 	if *ref != "" {
 		t, err := time.Parse(time.RFC3339, *ref)

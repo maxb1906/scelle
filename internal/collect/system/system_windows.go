@@ -119,7 +119,7 @@ func collectSystem(ctx context.Context, out seal.Sink) error {
 	out.Shared().Put(collect.KeyHost, seal.HostInfo{
 		Hostname: info.Hostname, Domain: info.Domain, MachineSID: info.MachineSID,
 		OS: strings.TrimSpace(info.ProductName + " " + info.DisplayVersion), Build: info.Build, Arch: info.Arch,
-		TimeZone: fmt.Sprintf("%s (UTC%+.1f h)", info.TimeZone, -float64(info.TimeZoneBias)/60),
+		TimeZone:      fmt.Sprintf("%s (UTC%+.1f h)", info.TimeZone, -float64(info.TimeZoneBias)/60),
 		UptimeSeconds: info.UptimeSeconds, BootTime: info.BootTime, RunAs: info.RunAs,
 	})
 
@@ -258,9 +258,9 @@ func sessions() []Session {
 		if int(s.State) < len(wtsStates) {
 			st.State = wtsStates[s.State]
 		}
-		st.User = wtsString(s.SessionID, 5)    // WTSUserName
-		st.Domain = wtsString(s.SessionID, 7)  // WTSDomainName
-		st.Client = wtsString(s.SessionID, 10) // WTSClientName
+		st.User = wtsString(s.SessionID, 5)             // WTSUserName
+		st.Domain = wtsString(s.SessionID, 7)           // WTSDomainName
+		st.Client = wtsString(s.SessionID, 10)          // WTSClientName
 		if b := wtsRaw(s.SessionID, 14); len(b) >= 24 { // WTSClientAddress
 			fam := uint32(b[0]) | uint32(b[1])<<8 | uint32(b[2])<<16 | uint32(b[3])<<24
 			if fam == 2 { // AF_INET: address at Address[2..5]

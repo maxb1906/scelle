@@ -57,17 +57,21 @@ type Data struct {
 }
 
 var funcs = template.FuncMap{
-	"dur": func(ms int64) string { return (time.Duration(ms) * time.Millisecond).Round(10 * time.Millisecond).String() },
+	"dur": func(ms int64) string {
+		return (time.Duration(ms) * time.Millisecond).Round(10 * time.Millisecond).String()
+	},
 	"uptime": func(s float64) string {
 		d := time.Duration(s) * time.Second
 		return fmt.Sprintf("%d j %02d h %02d min", int(d.Hours())/24, int(d.Hours())%24, int(d.Minutes())%60)
 	},
-	"tier":    func(t int) string { return fmt.Sprint(t) },
-	"size":    humanSize,
-	"group":   func(s string) string { return groupHex(s) },
-	"offset":  func(f *float64) string { return fmt.Sprintf("%+.1f s", *f) },
-	"ts":      func(t time.Time) string { return t.UTC().Format("2006-01-02 15:04:05Z") },
-	"mark":    func(m timeline.Marking) string { return map[timeline.Marking]string{"suspect": "suspect", "a_verifier": "à vérifier"}[m] },
+	"tier":   func(t int) string { return fmt.Sprint(t) },
+	"size":   humanSize,
+	"group":  func(s string) string { return groupHex(s) },
+	"offset": func(f *float64) string { return fmt.Sprintf("%+.1f s", *f) },
+	"ts":     func(t time.Time) string { return t.UTC().Format("2006-01-02 15:04:05Z") },
+	"mark": func(m timeline.Marking) string {
+		return map[timeline.Marking]string{"suspect": "suspect", "a_verifier": "à vérifier"}[m]
+	},
 	"results": resultLabel,
 }
 

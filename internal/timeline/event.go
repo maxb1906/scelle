@@ -40,16 +40,16 @@ func Max(a, b Marking) Marking {
 
 // Timestamp reliability: what the timestamp actually proves.
 const (
-	ReliabilityExecution   = "date réelle d'exécution"
-	ReliabilityCreation    = "heure de création du processus"
-	ReliabilityEvent       = "horodatage de l'événement"
+	ReliabilityExecution    = "date réelle d'exécution"
+	ReliabilityCreation     = "heure de création du processus"
+	ReliabilityEvent        = "horodatage de l'événement"
 	ReliabilityKeyLastWrite = "LastWrite de clé (dernière modification, pas forcément l'ajout)"
-	ReliabilityFileMTime   = "date de modification du fichier"
-	ReliabilityFileCTime   = "date de création du fichier"
-	ReliabilityShimcache   = "date de modification du fichier listé (Shimcache ≠ exécution)"
-	ReliabilityInstall     = "date d'installation déclarée"
-	ReliabilityRegistered  = "date d'enregistrement déclarée (modifiable)"
-	ReliabilityCollection  = "heure de collecte (état observé)"
+	ReliabilityFileMTime    = "date de modification du fichier"
+	ReliabilityFileCTime    = "date de création du fichier"
+	ReliabilityShimcache    = "date de modification du fichier listé (Shimcache ≠ exécution)"
+	ReliabilityInstall      = "date d'installation déclarée"
+	ReliabilityRegistered   = "date d'enregistrement déclarée (modifiable)"
+	ReliabilityCollection   = "heure de collecte (état observé)"
 )
 
 // Event is the normalised timeline row.

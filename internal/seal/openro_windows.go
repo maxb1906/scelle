@@ -24,4 +24,3 @@ func openReadOnly(p string) (*os.File, error) {
 	}
 	return os.NewFile(uintptr(h), p), nil
 }
-
