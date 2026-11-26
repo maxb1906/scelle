@@ -9,5 +9,12 @@
   "author": {
     "name": "maxb1906",
     "email": "maxime.boosten@gmail.com"
+  },
+  "info": {
+    "companyName": "maxb1906",
+    "productName": "Scellé",
+    "productVersion": "1.0.0",
+    "copyright": "GPL-3.0 — maxb1906",
+    "comments": "Collecteur d'artefacts volatils Windows (lecture seule)"
   }
 }

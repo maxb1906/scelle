@@ -277,6 +277,7 @@ func footprint(req Request, exe string, privs []string) []string {
 		"Aucune écriture dans le registre, aucun service, pilote ni tâche créés, aucun journal modifié ; WinVerifyTrust en mode cache uniquement (aucune requête réseau).",
 		"Fichiers écrits uniquement dans le dossier de sortie : archive .scelle, empreinte .sha256, fiche HTML ; fichiers temporaires (débordement chiffré, exports .evtx) supprimés à la fin.",
 		"Le processus LSASS n'est jamais ouvert.",
+		"Les fichiers hachés ou copiés sont ouverts en lecture seule ; si la mise à jour de la date de dernier accès NTFS est active (fsutil behavior query disablelastaccess), Windows peut l'actualiser. Les fichiers verrouillés (Amcache, ruches) sont lus via le volume brut, sans passer par le système de fichiers.",
 	}
 	if len(privs) > 0 {
 		fp = append(fp, "Privilèges activés sur le jeton du processus Scellé uniquement (non persistant) : "+strings.Join(privs, ", ")+".")
