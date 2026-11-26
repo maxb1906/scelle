@@ -6,3 +6,4 @@ frontend/node_modules/
 frontend/dist/
 *.scelle
 frontend/package.json.md5
+dist/

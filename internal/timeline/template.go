@@ -66,6 +66,7 @@ details.legend dt{font-weight:600}
 <div class="group" id="presets"><span>Fenêtre</span></div>
 <div class="group"><span>Du</span><input type="datetime-local" id="from" step="1"><span>au</span><input type="datetime-local" id="to" step="1"><span>(UTC)</span></div>
 <div class="group" id="srcs"><span>Sources</span></div>
+<div class="group"><button id="order" title="Inverser l'ordre chronologique">Plus anciens d'abord</button></div>
 </div>
 <canvas id="hist" aria-label="Histogramme, glisser pour zoomer"></canvas>
 <div class="hint">Glisser sur l'histogramme pour zoomer sur une plage horaire. Toutes les heures sont en UTC. Un marquage est une aide au tri, jamais un verdict.</div>
@@ -120,12 +121,14 @@ var presets=document.getElementById("presets");
  b.onclick=function(){if(p[1])setRange(ref-p[1]*36e5,ref+36e5);else setRange(null,null);};presets.appendChild(b);});
 var q=document.getElementById("q"),timer;q.oninput=function(){clearTimeout(timer);timer=setTimeout(apply,120);};
 var rows=document.getElementById("rows"),more=document.getElementById("more"),count=document.getElementById("count");
-var LIMIT=1000,shown=LIMIT,current=[];
+var LIMIT=1000,shown=LIMIT,current=[],desc=false;
+var orderB=document.getElementById("order");orderB.onclick=function(){desc=!desc;orderB.textContent=desc?"Plus récents d'abord":"Plus anciens d'abord";apply();};
 more.onclick=function(){shown+=LIMIT;draw();};
 function apply(){var terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);
  current=EV.filter(function(e){if(!markOn[e.marquage]||!srcOn[e.source])return false;
   if(range.from!=null&&!(e._t>=range.from))return false;if(range.to!=null&&!(e._t<=range.to))return false;
   for(var i=0;i<terms.length;i++)if(e._s.indexOf(terms[i])<0)return false;return true;});
+ if(desc)current.reverse();
  shown=LIMIT;draw();hist();}
 function fmt(t){return t.replace("T"," ").replace("Z","");}
 function draw(){rows.textContent="";var frag=document.createDocumentFragment();

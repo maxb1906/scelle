@@ -12,6 +12,13 @@ import (
 	"golang.org/x/sys/windows"
 )
 
+func init() {
+	// Never show "no disk in drive" / critical-error dialogs (empty card readers,
+	// disconnected network drives): they would block an unattended collection.
+	// Process-level setting, nothing persistent.
+	windows.SetErrorMode(windows.SEM_FAILCRITICALERRORS | windows.SEM_NOOPENFILEERRORBOX)
+}
+
 // IsElevated reports whether the current process token is elevated.
 func IsElevated() bool {
 	return windows.GetCurrentProcessToken().IsElevated()

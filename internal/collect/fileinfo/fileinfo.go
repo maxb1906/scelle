@@ -156,3 +156,10 @@ func All() []Info {
 	sort.Slice(out, func(i, j int) bool { return out[i].Path < out[j].Path })
 	return out
 }
+
+// Reset clears the cache (called at the start of every collection).
+func Reset() {
+	mu.Lock()
+	cache = map[string]*entry{}
+	mu.Unlock()
+}

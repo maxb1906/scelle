@@ -37,13 +37,15 @@ Exporte une timeline HTML/CSV des dernières 48 h.
 ## Commandes
 - Tests : `go test ./...`
 - Vérifier la compilation Windows : `GOOS=windows GOARCH=amd64 go vet ./...`
-- Build : `wails build -platform windows/amd64,windows/arm64 -tags webkit2_41 -clean`
+- Build : `wails build -platform windows/amd64,windows/arm64 -tags webkit2_41 -clean -webview2 error`
+  (`-webview2 error` : ne jamais télécharger WebView2). Release complète : `scripts/release.sh` (signature si `SIGN_PFX`).
+- Recette Windows : `docs/recette-vm.md`.
 - La devbox ne peut pas exécuter le binaire : les tests réels se font sur une VM Windows.
   Indiquer à chaque fin de phase ce que je dois vérifier sur la VM.
 
-## Décisions en attente (me demander, ne pas trancher seul)
-Chiffrement (age clé publique ou mot de passe), liste d'événements étendue, minidumps, comportement
-en mode non-admin, signature de code. Voir la section 10 de `docs/cadrage.md`.
+## Décisions (me demander pour toute nouvelle décision, ne pas trancher seul)
+Tranchées le 2026-11-26 (section 10 de `docs/cadrage.md`) : age clé publique + mot de passe en repli,
+liste d'événements étendue, minidumps en v2, collecte partielle signalée en non-admin, signature de code prévue.
 
 ## Façon de travailler
 Avancer phase par phase (section 8 du cadrage). Plan court avant de coder, commit à chaque étape qui compile

@@ -74,3 +74,17 @@ func TestWindowLabelAndBaseName(t *testing.T) {
 		t.Fatal(n)
 	}
 }
+
+func TestCancelProducesNoArchive(t *testing.T) {
+	out := t.TempDir()
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	_, err := Run(ctx, Request{OutDir: out, Encryption: seal.Encryption{Passphrase: "correct horse battery"},
+		Collectors: []collect.Collector{fakeCollector{}}}, nil)
+	if err == nil {
+		t.Fatal("cancelled run succeeded")
+	}
+	if ents, _ := os.ReadDir(out); len(ents) != 0 {
+		t.Fatalf("files left: %v", ents)
+	}
+}

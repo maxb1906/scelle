@@ -1,16 +1,76 @@
-# README
+# Scellé
 
-## About
+> **FR** — Figer l'état d'une machine Windows en quelques secondes, sans y toucher.
+> **EN** — Live triage collector for Windows — collect, hash, seal.
 
-This is the official Wails Svelte-TS template.
+Scellé est un exécutable portable Windows (Go + Wails) pour le premier intervenant. Lancé depuis une clé USB, il
+collecte **en lecture seule** les artefacts volatils d'un poste suspect, hache chaque fichier en SHA-256, consigne
+chaque action dans un journal chaîné, puis scelle le tout dans une archive chiffrée (age). Il produit aussi une fiche
+de scellé imprimable et une timeline des 48 dernières heures, en HTML autonome et en CSV.
 
-## Live Development
+## Ce qui est collecté
 
-To run in live development mode, run `wails dev` in the project directory. This will run a Vite development
-server that will provide very fast hot reload of your frontend changes. If you want to develop in a browser
-and have access to your Go methods, there is also a dev server that runs on http://localhost:34115. Connect
-to this in your browser, and you can call your Go code from devtools.
+Ordre de volatilité (RFC 3227) : réseau → processus → DNS → persistance → exécution → journaux.
 
-## Building
+| Palier | Artefacts |
+|---|---|
+| Réseau et système | Connexions TCP/UDP v4+v6 avec PID (et heure d'ouverture TCP), ARP/NDP, routes, interfaces, fichier hosts ; identité de la machine, horloge, uptime, fuseau, stratégie d'audit, sessions, partages, lecteurs |
+| Processus | PID/PPID, ligne de commande, utilisateur, intégrité, heure de création, arbre (avec gestion du PID recyclé), DLL chargées, SHA-256 et signature Authenticode/catalogue (hors ligne), image supprimée. **LSASS n'est jamais ouvert.** |
+| Cache DNS | `MSFT_DNSClientCache` (WMI) |
+| Persistance | Run/RunOnce/RunOnceEx/Policies (HKLM, Wow6432Node, chaque profil, y compris les `NTUSER.DAT` non chargés), Winlogon, IFEO/SilentProcessExit, AppInit, AutoRun de cmd, Active Setup, services (LastWrite, signature), tâches planifiées (XML + TaskCache, tâches cachées), abonnements WMI, dossiers Démarrage, extensions Chrome/Edge/Brave/Firefox |
+| Traces d'exécution | Prefetch (MAM/Xpress Huffman), Amcache (lecture NTFS brute), Shimcache |
+| Journaux | 4624, 4625, 4688, 4672, 4697, 4698, 4720, 4732, 1102 (Security), 7045, 104 (System), 4104 (PowerShell), Sysmon 1/3/11/13 si présent : `.evtx` filtré **et** JSON |
 
-To build a redistributable, production mode package, use `wails build`.
+Les heuristiques marquent les éléments « à vérifier » ou « suspect » (binaire non signé dans `%TEMP%`, usurpation de nom,
+Office → PowerShell, `-enc`, LOLBins avec URL, tâche cachée, journal effacé…). **Un marquage est une aide au tri, jamais un verdict.**
+
+## Démarrage rapide
+
+```text
+E:\scelle.exe                      ← interface graphique (5 écrans)
+E:\scelle.exe collect --out E:\ --case 2026-042 --operator "M. Dupont" --reason "alerte AV"
+E:\scelle.exe verify E:\SCELLE_PC01_20261126-140312Z.scelle --identity analyste.agekey
+```
+
+Préparer une « trousse » (chez l'analyste, une fois par client ou par dossier) :
+
+```text
+scelle keygen --out trousse --label "Client ACME"
+  → trousse\scelle.json       à copier à côté de scelle.exe sur la clé USB (clé publique + clé de signature)
+  → trousse\analyste.agekey   à garder chez l'analyste (clé privée de déchiffrement)
+```
+
+Sans trousse, l'archive est chiffrée par mot de passe (age/scrypt, 12 caractères minimum).
+
+## Garanties
+
+- Aucune écriture dans le registre. Aucun service, pilote ni tâche créé. Aucun journal modifié. Aucune requête réseau
+  (`WinVerifyTrust` en mode cache uniquement).
+- Rien n'est écrit sur le volume système : la sortie et le profil WebView2 de l'interface vont sur le support externe.
+  La boîte de dialogue native de choix de dossier n'est pas utilisée, car elle écrit des MRU dans `HKCU`.
+- Horodatages en UTC (RFC 3339, en nanosecondes quand la source le permet).
+- Ce que Scellé laisse lui-même sur la machine (Prefetch de `scelle.exe`, 4688…) est documenté dans le manifeste
+  (`scelle_footprint`).
+- `scelle verify` recalcule toutes les empreintes, vérifie la chaîne du journal et la signature Ed25519. Toute
+  altération d'un octet de l'archive est détectée.
+
+## Documentation
+
+- Français : [guide du technicien](docs/fr/guide-technicien.md) · [guide de l'analyste](docs/fr/guide-analyste.md) · [artefacts : ce qu'ils prouvent](docs/fr/artefacts.md)
+- English: [technician guide](docs/en/technician-guide.md) · [analyst guide](docs/en/analyst-guide.md) · [artefacts: what they prove](docs/en/artifacts.md)
+- Développement : [docs/dev.md](docs/dev.md) · Recette sur VM : [docs/recette-vm.md](docs/recette-vm.md) · Cadrage : [docs/cadrage.md](docs/cadrage.md)
+
+## Compilation
+
+```text
+go test ./...
+GOOS=windows GOARCH=amd64 go vet ./...
+wails build -platform windows/amd64,windows/arm64 -tags webkit2_41 -clean -webview2 error
+scripts/release.sh            # build + SHA256SUMS (+ signature si SIGN_PFX est défini)
+```
+
+Cibles : Windows 10/11 et Server 2016 à 2025, en amd64 et arm64. Sans WebView2 (Server), utiliser la CLI.
+
+## Licence
+
+GPL-3.0. Voir [LICENSE](LICENSE).

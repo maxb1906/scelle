@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/maxb1906/scelle/internal/collect"
+	"github.com/maxb1906/scelle/internal/collect/fileinfo"
 	"github.com/maxb1906/scelle/internal/ntfs"
 	"github.com/maxb1906/scelle/internal/report"
 	"github.com/maxb1906/scelle/internal/seal"
@@ -155,8 +156,12 @@ func Run(ctx context.Context, req Request, progress func(collect.Progress)) (*Ou
 		cs = collect.Registered()
 	}
 	opts := collect.Options{Profile: req.Profile, Window: req.Window, Start: start, Elevated: elevated, Timeout: req.Timeout}
+	fileinfo.Reset()
 	statuses := collect.Run(ctx, sess, cs, opts, progress)
 	ntfs.CloseVolumes()
+	if ctx.Err() != nil {
+		return nil, fmt.Errorf("collecte annulée : aucune archive produite (%w)", ctx.Err())
+	}
 
 	// Host information (system collector) with a portable fallback.
 	host, found := collect.HostFrom(sess.Shared())
