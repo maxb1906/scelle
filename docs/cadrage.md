@@ -249,3 +249,11 @@ Exécution par paliers de volatilité, collecteurs d'un même palier en parallè
 3. Minidump opt-in des processus suspects : v2, ou jamais ?
 4. Mode non-admin : collecte partielle autorisée, ou refus net ?
 5. Signature de code : budget pour un certificat, ou distribution non signée au début ?
+
+### Décisions (2026-11-26)
+
+1. **Chiffrement** : age avec clé publique de l'analyste (trousse `scelle.json` à côté de l'exe), mot de passe age (scrypt) en repli si aucune clé n'est configurée.
+2. **Événements** : liste étendue dès la v1 (4624, 4625, 4688, 7045, 4672, 4698, 4720, 4732, 1102, 104, 4104, Sysmon 1/3/11/13 si présent).
+3. **Minidumps** : reportés en v2 (opt-in, processus suspects seulement, LSASS exclu).
+4. **Mode non-admin** : collecte partielle autorisée, clairement signalée (manifeste, fiche, GUI) ; bouton « Relancer en administrateur ».
+5. **Signature de code** : prévue ; script de release avec étape de signature (osslsigncode / signtool) alimentée par un certificat, distribution non signée tant que le certificat n'est pas disponible.
