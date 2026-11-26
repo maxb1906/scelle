@@ -143,7 +143,7 @@ func Path(path string, sig Signature) Result {
 	if r.lookalikes[base] {
 		res.add(timeline.Suspicious, "Nom imitant un binaire système ("+base+")")
 	}
-	if sb, ok := r.SystemBinaries[base]; ok && path != "" {
+	if sb, ok := r.SystemBinaries[base]; ok && strings.ContainsAny(path, `\/`) {
 		p := norm(path)
 		okDir := false
 		for _, d := range sb.Dirs {
