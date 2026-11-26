@@ -48,7 +48,11 @@ cp LICENSE README.md "${OUT}/"
 mkdir -p "${OUT}/docs"
 cp -r docs/fr docs/en "${OUT}/docs/"
 (cd "${OUT}" && sha256sum scelle-*.exe > SHA256SUMS)
-(cd dist && zip -qr "scelle-${VERSION}-windows.zip" "scelle-${VERSION}")
+if command -v zip >/dev/null; then
+  (cd dist && zip -qr "scelle-${VERSION}-windows.zip" "scelle-${VERSION}")
+else
+  (cd dist && python3 -m zipfile -c "scelle-${VERSION}-windows.zip" "scelle-${VERSION}")
+fi
 (cd dist && sha256sum "scelle-${VERSION}-windows.zip" > "scelle-${VERSION}-windows.zip.sha256")
 
 echo "==> ${OUT}"
