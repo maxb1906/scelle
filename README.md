@@ -71,6 +71,10 @@ scripts/release.sh            # build + SHA256SUMS (+ signature si SIGN_PFX est 
 
 Cibles : Windows 10/11 et Server 2016 à 2025, en amd64 et arm64. Sans WebView2 (Server), utiliser la CLI.
 
+## Mode suite (console Géomètre)
+
+`scelle suite info --json` et `scelle suite run --profile <id> --out <dossier> --data <dossier>` implémentent le [contrat suite v1](https://github.com/maxb1906/socle/blob/main/CONTRACT.md) : aucune fenêtre, événements NDJSON sur la sortie standard, rapports natifs et `result.json` dans `--out`, codes de sortie 0 à 4. C'est ainsi que la console [Géomètre](https://github.com/maxb1906/geometre) pilote l'outil, en local ou à distance. La conformité est vérifiée en CI par le kit du socle.
+
 ## Licence
 
 GPL-3.0. Voir [LICENSE](LICENSE).

@@ -38,8 +38,12 @@ type Request struct {
 	// RefTime is the operator reference time, RefTakenAt the system time when it was typed.
 	RefTime    time.Time
 	RefTakenAt time.Time
-	// Mode is "cli" or "gui" (recorded in the footprint).
-	Mode            string
+	// Mode is "cli", "gui" or "suite" (recorded in the footprint).
+	Mode string
+	// ExtraFootprint is appended to the footprint: what the caller left on
+	// the machine (the Géomètre console in remote mode: network logon,
+	// pushed files, working folder, timestamps).
+	ExtraFootprint  []string
 	WebviewDataPath string
 	// Collectors overrides the registered list (tests).
 	Collectors []collect.Collector
@@ -293,7 +297,7 @@ func footprint(req Request, exe string, privs []string) []string {
 	if req.ForceSystemVolume {
 		fp = append(fp, "ATTENTION : sortie forcée sur le volume système par l'opérateur ("+req.OutDir+").")
 	}
-	return fp
+	return append(fp, req.ExtraFootprint...)
 }
 
 func dedupe(in []string) []string {
