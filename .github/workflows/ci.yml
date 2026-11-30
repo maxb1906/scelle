@@ -22,5 +22,33 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go test ./...
-      - run: GOOS=windows GOARCH=amd64 go vet ./...
-      - run: GOOS=windows GOARCH=arm64 go vet ./...
+      - run: GOOS=windows GOARCH=amd64 go vet -tags desktop,production,wv2runtime.error ./...
+      - run: GOOS=windows GOARCH=arm64 go vet -tags desktop,production,wv2runtime.error ./...
+
+  build:
+    name: Build (windows/amd64, windows/arm64)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: make build-all
+      - name: SHA-256
+        run: cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scelle-binaries
+          path: dist/
+          if-no-files-found: error
+      - name: Vérification de la configuration GoReleaser (à blanc)
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          version: "v2.20.1"
+          args: release --snapshot --clean --skip=publish
