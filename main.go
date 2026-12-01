@@ -7,7 +7,7 @@ import (
 
 	_ "github.com/maxb1906/scelle/internal/collect/all"
 	"github.com/maxb1906/scelle/internal/winutil"
-	"github.com/maxb1906/socle/suite"
+	"github.com/maxb1906/socle/v2/suite"
 )
 
 func main() {

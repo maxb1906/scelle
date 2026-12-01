@@ -5,7 +5,7 @@ import (
 
 	"filippo.io/age"
 
-	"github.com/maxb1906/socle/suite/conformance"
+	"github.com/maxb1906/socle/v2/suite/conformance"
 )
 
 // TestSuiteConformance checks "scelle suite" with the suite kit (on Linux the

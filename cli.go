@@ -46,7 +46,8 @@ collect :
   --force-system-volume  autoriser la sortie sur le volume système (déconseillé, consigné)
   --json                 résultat au format JSON
 
-Codes de sortie : 0 succès, 1 erreur, 2 collecte partielle, 3 vérification échouée.
+Codes de sortie (contrat v2 des suites) : 0 succès, 2 vérification échouée (archive altérée),
+3 erreur d'exécution, 4 collecte partielle, 7 mauvaise utilisation.
 `
 
 type multiFlag []string
@@ -54,10 +55,18 @@ type multiFlag []string
 func (m *multiFlag) String() string     { return strings.Join(*m, ",") }
 func (m *multiFlag) Set(v string) error { *m = append(*m, v); return nil }
 
+// Codes de sortie de la CLI (contrat v2 des suites).
+const (
+	exitVerify  = 2 // vérification échouée : archive altérée ou illisible
+	exitError   = 3 // erreur d'exécution
+	exitPartial = 4 // collecte partielle
+	exitUsage   = 7 // mauvaise utilisation
+)
+
 func runCLI(args []string) int {
 	if len(args) == 0 {
 		fmt.Fprintf(os.Stderr, usage, version.Version)
-		return 1
+		return exitUsage
 	}
 	var err error
 	code := 0
@@ -77,12 +86,12 @@ func runCLI(args []string) int {
 	default:
 		fmt.Fprintf(os.Stderr, "commande inconnue %q\n\n", args[0])
 		fmt.Fprintf(os.Stderr, usage, version.Version)
-		return 1
+		return exitUsage
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "erreur :", err)
 		if code == 0 {
-			code = 1
+			code = exitError
 		}
 	}
 	return code
@@ -208,10 +217,10 @@ func cmdCollect(args []string) (int, error) {
 	asJSON := fs.Bool("json", false, "")
 	fs.Usage = func() { fmt.Fprintf(os.Stderr, usage, version.Version) }
 	if err := fs.Parse(args); err != nil {
-		return 1, err
+		return exitUsage, err
 	}
 	if *out == "" {
-		return 1, errors.New("--out est obligatoire")
+		return exitUsage, errors.New("--out est obligatoire")
 	}
 	var prof collect.Profile
 	switch strings.ToLower(*profile) {
@@ -220,11 +229,11 @@ func cmdCollect(args []string) (int, error) {
 	case "complet", "full":
 		prof = collect.Full
 	default:
-		return 1, fmt.Errorf("profil inconnu %q", *profile)
+		return exitUsage, fmt.Errorf("profil inconnu %q", *profile)
 	}
 	win, err := ParseWindow(*window)
 	if err != nil {
-		return 1, err
+		return exitUsage, err
 	}
 	req := engine.Request{OutDir: *out, Profile: prof, Window: win, Timeout: *timeout,
 		Case:              seal.CaseInfo{Number: *caseN, Operator: *op, Reason: *reason},
@@ -232,27 +241,27 @@ func cmdCollect(args []string) (int, error) {
 	if *ref != "" {
 		t, err := time.Parse(time.RFC3339, *ref)
 		if err != nil {
-			return 1, fmt.Errorf("--ref-time : %w", err)
+			return exitUsage, fmt.Errorf("--ref-time : %w", err)
 		}
 		req.RefTime, req.RefTakenAt = t, time.Now()
 	}
 	if err := engine.CheckOutDir(*out, *force); err != nil {
-		return 1, err
+		return exitError, err
 	}
 	pass := ""
 	if *usePass {
 		if pass, err = readPassphrase("Mot de passe de chiffrement (12 caractères min.) : ", true); err != nil {
-			return 1, err
+			return exitError, err
 		}
 	}
 	enc, kit, err := resolveEncryption(*config, recips, *usePass, pass)
 	if err != nil {
-		return 1, err
+		return exitError, err
 	}
 	req.Encryption = enc
 	if kit != nil {
 		if req.Signer, err = kit.Signer(); err != nil {
-			return 1, err
+			return exitError, err
 		}
 	}
 
@@ -271,7 +280,7 @@ func cmdCollect(args []string) (int, error) {
 		}
 	})
 	if err != nil {
-		return 1, err
+		return exitError, err
 	}
 	if *asJSON {
 		enc := json.NewEncoder(os.Stdout)
@@ -291,7 +300,7 @@ func cmdCollect(args []string) (int, error) {
 		}
 	}
 	if res.Partial {
-		return 2, nil
+		return exitPartial, nil
 	}
 	return 0, nil
 }
@@ -313,16 +322,16 @@ func cmdVerify(args []string, extract bool) (int, error) {
 		archive, args = args[0], args[1:]
 	}
 	if err := fs.Parse(args); err != nil {
-		return 1, err
+		return exitUsage, err
 	}
 	if archive == "" && fs.NArg() > 0 {
 		archive = fs.Arg(0)
 	}
 	if archive == "" {
-		return 1, errors.New("archive manquante")
+		return exitUsage, errors.New("archive manquante")
 	}
 	if extract && *out == "" {
-		return 1, errors.New("--out est obligatoire pour extract")
+		return exitUsage, errors.New("--out est obligatoire pour extract")
 	}
 	opt := seal.VerifyOptions{TrustedSigner: *signer}
 	var err error
@@ -338,20 +347,20 @@ func cmdVerify(args []string, extract bool) (int, error) {
 		err = errors.New("--identity <fichier .agekey> ou --passphrase requis")
 	}
 	if err != nil {
-		return 1, err
+		return exitError, err
 	}
 	if extract {
 		if entries, _ := os.ReadDir(*out); len(entries) > 0 {
-			return 1, fmt.Errorf("%s n'est pas vide", *out)
+			return exitUsage, fmt.Errorf("%s n'est pas vide", *out)
 		}
 		if err := os.MkdirAll(*out, 0o700); err != nil {
-			return 1, err
+			return exitError, err
 		}
 		opt.ExtractTo, _ = filepath.Abs(*out)
 	}
 	rep, err := seal.Verify(archive, opt)
 	if err != nil {
-		return 1, err
+		return exitError, err
 	}
 	if *asJSON {
 		e := json.NewEncoder(os.Stdout)
@@ -379,7 +388,7 @@ func cmdVerify(args []string, extract bool) (int, error) {
 		}
 	}
 	if !rep.OK {
-		return 3, seal.ErrNotVerified
+		return exitVerify, seal.ErrNotVerified
 	}
 	return 0, nil
 }

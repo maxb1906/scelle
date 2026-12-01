@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — suites reorganisation (`reorg` branch)
+
+- Scellé moves to the **Établi** intervention suite (repository unchanged).
+- Suite contract **v2** (`github.com/maxb1906/socle/v2`): `result.json` v2 (journal, ticket), FR/NL/EN texts.
+- **CLI exit codes aligned on contract v2** (breaking for scripts): 0 success, 2 verification failed
+  (was 3), 3 execution error (was 1), 4 partial collection (was 2), 7 usage error (was 1).
+
 ## 1.0.0 — 2026-11-26
 
 First complete version (phases 0 to 7 of `docs/cadrage.md`).
