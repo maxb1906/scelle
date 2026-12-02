@@ -3,6 +3,10 @@
 > **FR** — Figer l'état d'une machine Windows en quelques secondes, sans y toucher.
 > **EN** — Live triage collector for Windows — collect, hash, seal.
 
+> **Suite [Établi](https://github.com/maxb1906/etabli)** — suite d'intervention — migration de poste, remise, nettoyage, collecte forensic (anciennement dans Géomètre). Piloté par la console `etabli.exe` (profil « Incident » (en premier, ordre de volatilité)) ; reste utilisable seul. Contrat commun des suites : [socle v2](https://github.com/maxb1906/socle/blob/main/CONTRACT.md).
+
+> **[Établi](https://github.com/maxb1906/etabli) suite** — intervention suite — computer migration, handover, clean-up, forensic collection (formerly in Géomètre). Driven by the `etabli.exe` console (“Incident” profile (first, order of volatility)); still usable on its own. Common suite contract: [socle v2](https://github.com/maxb1906/socle/blob/main/CONTRACT.md).
+
 Scellé est un exécutable portable Windows (Go + Wails) pour le premier intervenant. Lancé depuis une clé USB, il
 collecte **en lecture seule** les artefacts volatils d'un poste suspect, hache chaque fichier en SHA-256, consigne
 chaque action dans un journal chaîné, puis scelle le tout dans une archive chiffrée (age). Il produit aussi une fiche
