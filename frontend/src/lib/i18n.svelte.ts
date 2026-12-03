@@ -34,9 +34,9 @@ export function setLang(l: Lang) {
   }
 }
 
-export function t(fr: string, vars: Record<string, string | number> = {}): string {
+export function t(fr: string, vars: Record<string, string | number | null | undefined> = {}): string {
   const e = D[fr]
   let s = st.lang === 'fr' || !e ? fr : st.lang === 'nl' ? e.nl || e.en || fr : e.en || fr
-  for (const [k, v] of Object.entries(vars)) s = s.replaceAll('{' + k + '}', String(v))
+  for (const [k, v] of Object.entries(vars)) s = s.replaceAll('{' + k + '}', v == null ? '' : String(v))
   return s
 }
