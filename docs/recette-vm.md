@@ -72,3 +72,9 @@ T1546.003 (WMI subscription), T1546.012 (IFEO), T1547.004 (Winlogon), T1547.001 
 
 Le manifeste et le journal (ils ne contiennent pas d'artefacts), les captures de Procmon, et tout écart avec les
 outils de référence.
+
+## Langues de l'interface (réorganisation des suites, 2026-12)
+
+- [ ] Boutons FR / NL / EN : chaque écran (dossier, destination, profil, collecte, résultat) et la fiche de scellé changent de langue ; choix conservé au relancement.
+- [ ] Windows en néerlandais (ou anglais) sans choix mémorisé : l'interface démarre dans cette langue.
+- [ ] Le choix de langue n'écrit rien sur le volume système (stockage WebView2 dans le dossier de sortie, règle d'origine).

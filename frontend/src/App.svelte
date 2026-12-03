@@ -14,8 +14,10 @@
   import type { EnvInfo, DestCheck, CollectorInfo, Progress, Outcome } from './lib/types'
   import { bytes, groupHash, duration, utc, localInput } from './lib/format'
   import FicheModal from './lib/FicheModal.svelte'
+  import { t, lang, setLang, type Lang } from './lib/i18n.svelte'
 
   const steps = ['Dossier', 'Destination', 'Profil', 'Collecte', 'Résultat']
+  const langs: Lang[] = ['fr', 'nl', 'en']
   let step = $state(0)
   let env = $state<EnvInfo | null>(null)
   let error = $state('')
@@ -86,9 +88,9 @@
         step = 2
       })
     ]
-    const t = setInterval(() => (now = Date.now()), 250)
+    const tick = setInterval(() => (now = Date.now()), 250)
     return () => {
-      clearInterval(t)
+      clearInterval(tick)
       offs.forEach((off) => off())
     }
   })
@@ -184,22 +186,25 @@
       <span class="seal" aria-hidden="true">S</span>
       <div>
         <h1>Scellé</h1>
-        <div class="tag">Figer l'état d'une machine Windows en quelques secondes, sans y toucher.</div>
+        <div class="tag">{t("Figer l'état d'une machine Windows en quelques secondes, sans y toucher.")}</div>
       </div>
+    </div>
+    <div class="langs" role="group" aria-label="Langue / Taal / Language">
+      {#each langs as l}<button class:selected={lang() === l} onclick={() => setLang(l)}>{l.toUpperCase()}</button>{/each}
     </div>
     {#if env}
       <div class="machine">
         <span>{env.hostname}</span>
-        <span class="pill {env.elevated ? 'ok' : 'warn'}">{env.elevated ? 'Administrateur' : 'Non administrateur'}</span>
+        <span class="pill {env.elevated ? 'ok' : 'warn'}">{env.elevated ? t('Administrateur') : t('Non administrateur')}</span>
         <span class="ver">v{env.version}</span>
       </div>
     {/if}
   </header>
 
-  <nav class="stepper" aria-label="Étapes">
+  <nav class="stepper" aria-label={t('Étapes')}>
     {#each steps as s, i}
       <div class="st" class:active={i === step} class:past={i < step}>
-        <span class="num">{i < step ? '✓' : i + 1}</span>{s}
+        <span class="num">{i < step ? '✓' : i + 1}</span>{t(s)}
       </div>
     {/each}
   </nav>
@@ -208,10 +213,9 @@
     {#if env && !env.elevated && step < 3}
       <div class="banner warn admin">
         <div>
-          <b>Collecte partielle.</b> Sans droits administrateur, Scellé ne peut pas relever le journal Security, le Prefetch,
-          l'Amcache, les abonnements WMI ni les ruches des autres profils. La collecte sera signalée comme partielle.
+          <b>{t('Collecte partielle.')}</b> {t("Sans droits administrateur, Scellé ne peut pas relever le journal Security, le Prefetch, l'Amcache, les abonnements WMI ni les ruches des autres profils. La collecte sera signalée comme partielle.")}
         </div>
-        <button onclick={() => RelaunchAdmin().catch((e) => (error = String(e)))}>Relancer en administrateur</button>
+        <button onclick={() => RelaunchAdmin().catch((e) => (error = String(e)))}>{t('Relancer en administrateur')}</button>
       </div>
     {/if}
     {#if error}
@@ -220,49 +224,48 @@
 
     {#if step === 0}
       <section class="card">
-        <h2>1. Dossier</h2>
-        <p class="hint">Ces informations figurent dans le manifeste, le journal chaîné et la fiche de scellé.</p>
+        <h2>1. {t('Dossier')}</h2>
+        <p class="hint">{t('Ces informations figurent dans le manifeste, le journal chaîné et la fiche de scellé.')}</p>
         <div class="grid2">
           <div>
-            <label for="case">N° de dossier *</label>
+            <label for="case">{t('N° de dossier')} *</label>
             <input id="case" bind:value={caseNumber} placeholder="2026-042" autocomplete="off" />
           </div>
           <div>
-            <label for="op">Opérateur *</label>
-            <input id="op" bind:value={operator} placeholder="Nom Prénom" autocomplete="off" />
+            <label for="op">{t('Opérateur')} *</label>
+            <input id="op" bind:value={operator} placeholder={t('Nom Prénom')} autocomplete="off" />
           </div>
         </div>
         <div class="field">
-          <label for="reason">Motif</label>
-          <textarea id="reason" bind:value={reason} placeholder="Alerte antivirus, clic sur une pièce jointe, processus inconnu…"></textarea>
+          <label for="reason">{t('Motif')}</label>
+          <textarea id="reason" bind:value={reason} placeholder={t('Alerte antivirus, clic sur une pièce jointe, processus inconnu…')}></textarea>
         </div>
         <div class="field">
-          <label for="ref">Heure de référence <span class="hint">(facultatif : lue sur une horloge fiable, téléphone ou montre)</span></label>
+          <label for="ref">{t('Heure de référence')} <span class="hint">({t('facultatif : lue sur une horloge fiable, téléphone ou montre')})</span></label>
           <div class="row">
             <input id="ref" type="datetime-local" step="1" bind:value={refInput} />
-            <button onclick={prefillRef} title="Pré-remplir avec la prochaine minute de l'horloge système">Prochaine minute</button>
-            <button class="primary" onclick={validateRef} disabled={!refInput}>Valider maintenant</button>
+            <button onclick={prefillRef} title={t("Pré-remplir avec la prochaine minute de l'horloge système")}>{t('Prochaine minute')}</button>
+            <button class="primary" onclick={validateRef} disabled={!refInput}>{t('Valider maintenant')}</button>
           </div>
-          <p class="hint">Saisir l'heure affichée par l'horloge fiable puis cliquer « Valider maintenant » à l'instant exact où elle s'affiche : Scellé calcule le décalage de l'horloge de la machine.</p>
+          <p class="hint">{t("Saisir l'heure affichée par l'horloge fiable puis cliquer « Valider maintenant » à l'instant exact où elle s'affiche : Scellé calcule le décalage de l'horloge de la machine.")}</p>
           {#if refOffset !== null}
             <div class="banner {Math.abs(refOffset) > 120 ? 'warn' : 'ok'}">
-              Décalage de l'horloge de la machine : <b>{refOffset > 0 ? '+' : ''}{refOffset.toFixed(0)} s</b>
-              {Math.abs(refOffset) > 120 ? ' — horloge à corriger lors de l\'analyse.' : ''}
+              {t("Décalage de l'horloge de la machine :")} <b>{refOffset > 0 ? '+' : ''}{refOffset.toFixed(0)} s</b>
+              {Math.abs(refOffset) > 120 ? ' — ' + t("horloge à corriger lors de l'analyse.") : ''}
             </div>
           {/if}
         </div>
         <div class="banner info">
-          L'archive contient des données personnelles (comptes, historique DNS, lignes de commande). Elle est toujours chiffrée et n'est jamais envoyée
-          automatiquement.
+          {t("L'archive contient des données personnelles (comptes, historique DNS, lignes de commande). Elle est toujours chiffrée et n'est jamais envoyée automatiquement.")}
         </div>
         <div class="actions">
-          <button class="primary" disabled={!caseOK} onclick={() => (step = 1)}>Continuer</button>
+          <button class="primary" disabled={!caseOK} onclick={() => (step = 1)}>{t('Continuer')}</button>
         </div>
       </section>
     {:else if step === 1}
       <section class="card">
-        <h2>2. Destination</h2>
-        <p class="hint">Choisir un support externe (clé USB, disque externe, partage réseau). Rien n'est écrit sur le volume système de la machine analysée.</p>
+        <h2>2. {t('Destination')}</h2>
+        <p class="hint">{t("Choisir un support externe (clé USB, disque externe, partage réseau). Rien n'est écrit sur le volume système de la machine analysée.")}</p>
         <div class="drives">
           {#each env?.drives ?? [] as d}
             <button
@@ -272,109 +275,108 @@
               onclick={() => (outDir = d.root)}
             >
               <span class="root">{d.root}</span>
-              <span class="lbl">{d.label || (d.type === 'removable' ? 'Amovible' : d.type === 'network' ? 'Réseau' : 'Disque')}</span>
-              <span class="hint">{d.system ? 'Volume système' : bytes(d.freeBytes) + ' libres'}</span>
+              <span class="lbl">{d.label || (d.type === 'removable' ? t('Amovible') : d.type === 'network' ? t('Réseau') : t('Disque'))}</span>
+              <span class="hint">{d.system ? t('Volume système') : t('{taille} libres', { taille: bytes(d.freeBytes) })}</span>
             </button>
           {/each}
         </div>
         <div class="grid2">
           <div>
-            <label for="dir">Dossier de sortie</label>
+            <label for="dir">{t('Dossier de sortie')}</label>
             <input id="dir" class="mono" bind:value={outDir} placeholder="E:\" />
           </div>
           <div>
-            <label for="sub">Sous-dossier <span class="hint">(facultatif)</span></label>
-            <input id="sub" bind:value={subFolder} placeholder={caseNumber || 'dossier'} />
+            <label for="sub">{t('Sous-dossier')} <span class="hint">({t('facultatif')})</span></label>
+            <input id="sub" bind:value={subFolder} placeholder={caseNumber || t('dossier')} />
           </div>
         </div>
         {#if check}
           <p class="hint mono">→ {finalDir}</p>
           {#if check.system}
-            <div class="banner danger">{check.message}</div>
-            <label class="check"><input type="checkbox" bind:checked={forceSystem} /> Forcer l'écriture sur le volume système (déconseillé, consigné dans le manifeste)</label>
+            <div class="banner danger">{t(check.message)}</div>
+            <label class="check"><input type="checkbox" bind:checked={forceSystem} /> {t("Forcer l'écriture sur le volume système (déconseillé, consigné dans le manifeste)")}</label>
           {:else if check.message}
-            <div class="banner warn">{check.message}</div>
+            <div class="banner warn">{t(check.message)}</div>
           {/if}
         {/if}
 
-        <h3>Chiffrement</h3>
+        <h3>{t('Chiffrement')}</h3>
         {#if env?.kit.found}
           <div class="banner ok">
-            Trousse <b>{env.kit.label || 'scelle.json'}</b> : archive chiffrée pour {env.kit.recipients.length} destinataire(s) age{#if env.kit.signerId},
-              manifeste signé par la clé <span class="mono">{env.kit.signerId}</span>{/if}.
+            {t('Trousse')} <b>{env.kit.label || 'scelle.json'}</b> : {t('archive chiffrée pour {n} destinataire(s) age', { n: env.kit.recipients.length })}{#if env.kit.signerId},
+              {t('manifeste signé par la clé')} <span class="mono">{env.kit.signerId}</span>{/if}.
             <div class="hint mono">{env.kit.recipients.join(' · ')}</div>
           </div>
         {:else}
           <div class="banner warn">
-            Aucune trousse <span class="mono">scelle.json</span> à côté de l'exécutable{env?.kit.error ? ` (${env.kit.error})` : ''} : l'archive sera chiffrée par mot de passe
-            (age/scrypt). Ce mot de passe devra être transmis à l'analyste par un autre canal.
+            {t('Aucune trousse')} <span class="mono">scelle.json</span> {t("à côté de l'exécutable")}{env?.kit.error ? ` (${env.kit.error})` : ''} : {t("l'archive sera chiffrée par mot de passe (age/scrypt). Ce mot de passe devra être transmis à l'analyste par un autre canal.")}
           </div>
           <div class="grid2">
             <div>
-              <label for="pw">Mot de passe (12 caractères min.)</label>
+              <label for="pw">{t('Mot de passe (12 caractères min.)')}</label>
               <input id="pw" type="password" bind:value={passphrase} autocomplete="new-password" />
             </div>
             <div>
-              <label for="pw2">Confirmation</label>
+              <label for="pw2">{t('Confirmation')}</label>
               <input id="pw2" type="password" bind:value={passphrase2} autocomplete="new-password" />
             </div>
           </div>
-          {#if passphrase && passphrase.length < 12}<p class="hint">Encore {12 - passphrase.length} caractère(s).</p>{/if}
-          {#if passphrase2 && passphrase !== passphrase2}<p class="hint" style="color:var(--danger)">Les mots de passe diffèrent.</p>{/if}
+          {#if passphrase && passphrase.length < 12}<p class="hint">{t('Encore {n} caractère(s).', { n: 12 - passphrase.length })}</p>{/if}
+          {#if passphrase2 && passphrase !== passphrase2}<p class="hint" style="color:var(--danger)">{t('Les mots de passe diffèrent.')}</p>{/if}
         {/if}
         <div class="actions">
-          <button onclick={() => (step = 0)}>Retour</button>
-          <button class="primary" disabled={!destOK || !encOK} onclick={() => (step = 2)}>Continuer</button>
+          <button onclick={() => (step = 0)}>{t('Retour')}</button>
+          <button class="primary" disabled={!destOK || !encOK} onclick={() => (step = 2)}>{t('Continuer')}</button>
         </div>
       </section>
     {:else if step === 2}
       <section class="card">
-        <h2>3. Profil</h2>
+        <h2>3. {t('Profil')}</h2>
         <div class="profiles">
           <button class="prof" class:selected={profile === 'rapide'} onclick={() => (profile = 'rapide')}>
-            <b>Rapide</b><span>~30 s</span>
-            <span class="hint">Réseau, processus (images hachées et vérifiées), DNS, persistance, Prefetch, Shimcache, Amcache, journaux. DLL listées sans hachage.</span>
+            <b>{t('Rapide')}</b><span>~30 s</span>
+            <span class="hint">{t('Réseau, processus (images hachées et vérifiées), DNS, persistance, Prefetch, Shimcache, Amcache, journaux. DLL listées sans hachage.')}</span>
           </button>
           <button class="prof" class:selected={profile === 'complet'} onclick={() => (profile = 'complet')}>
-            <b>Complet</b><span>quelques minutes</span>
-            <span class="hint">Tout le profil rapide + hachage et signature de chaque DLL chargée, vérification de tous les services, copie brute des ruches et de l'Amcache.</span>
+            <b>{t('Complet')}</b><span>{t('quelques minutes')}</span>
+            <span class="hint">{t("Tout le profil rapide + hachage et signature de chaque DLL chargée, vérification de tous les services, copie brute des ruches et de l'Amcache.")}</span>
           </button>
         </div>
-        <label for="win">Fenêtre de la timeline et des journaux</label>
+        <label for="win">{t('Fenêtre de la timeline et des journaux')}</label>
         <div class="seg" id="win">
           {#each [['6h', '6 h'], ['24h', '24 h'], ['48h', '48 h'], ['7d', '7 jours'], ['all', 'Tout']] as [v, l]}
-            <button class:selected={windowSel === v} onclick={() => (windowSel = v)}>{l}</button>
+            <button class:selected={windowSel === v} onclick={() => (windowSel = v)}>{t(l)}</button>
           {/each}
         </div>
         <dl class="recap">
-          <dt>Dossier</dt><dd>{caseNumber} — {operator}</dd>
-          <dt>Sortie</dt><dd class="mono">{finalDir}</dd>
-          <dt>Chiffrement</dt><dd>{env?.kit.found ? 'age, clé publique de l\'analyste' : 'age, mot de passe'}</dd>
-          <dt>Droits</dt><dd>{env?.elevated ? 'administrateur' : 'non administrateur (collecte partielle)'}</dd>
+          <dt>{t('Dossier')}</dt><dd>{caseNumber} — {operator}</dd>
+          <dt>{t('Sortie')}</dt><dd class="mono">{finalDir}</dd>
+          <dt>{t('Chiffrement')}</dt><dd>{env?.kit.found ? t("age, clé publique de l'analyste") : t('age, mot de passe')}</dd>
+          <dt>{t('Droits')}</dt><dd>{env?.elevated ? t('administrateur') : t('non administrateur (collecte partielle)')}</dd>
         </dl>
         <div class="actions">
-          <button onclick={() => (step = 1)}>Retour</button>
-          <button class="primary big" onclick={start}>Lancer la collecte</button>
+          <button onclick={() => (step = 1)}>{t('Retour')}</button>
+          <button class="primary big" onclick={start}>{t('Lancer la collecte')}</button>
         </div>
       </section>
     {:else if step === 3}
       <section class="card">
         <div class="progress-head">
-          <h2>4. Collecte en cours</h2>
+          <h2>4. {t('Collecte en cours')}</h2>
           <div class="counter"><b>{done}</b> / {total} — {duration(now - startedAt)}</div>
         </div>
         <div class="bar"><div style="width:{total ? (100 * done) / total : 0}%"></div></div>
-        <p class="hint">Ordre de volatilité (RFC 3227) : le plus volatil d'abord. Chaque collecteur a un délai maximal ; une erreur n'arrête pas la collecte.</p>
+        <p class="hint">{t("Ordre de volatilité (RFC 3227) : le plus volatil d'abord. Chaque collecteur a un délai maximal ; une erreur n'arrête pas la collecte.")}</p>
         <div class="tiers">
-          {#each tiers as [t, g]}
+          {#each tiers as [tier, g]}
             <div class="tier">
-              <div class="tier-name">{t}. {g.name}</div>
+              <div class="tier-name">{tier}. {t(g.name)}</div>
               {#each g.items as c}
                 {@const s = states[c.name]}
                 <div class="coll state-{s?.state ?? 'wait'}">
                   <span class="dot"></span>
                   <span class="cname">{c.name}</span>
-                  <span class="cstate">{s ? stateLabel[s.state] ?? s.state : 'en attente'}{s && s.state !== 'start' && s.elapsedMs ? ` · ${duration(s.elapsedMs)}` : ''}</span>
+                  <span class="cstate">{s ? t(stateLabel[s.state] ?? s.state) : t('en attente')}{s && s.state !== 'start' && s.elapsedMs ? ` · ${duration(s.elapsedMs)}` : ''}</span>
                   {#if s?.message}<span class="cmsg" title={s.message}>{s.message}</span>{/if}
                 </div>
               {/each}
@@ -382,74 +384,74 @@
           {/each}
         </div>
         {#if done >= total && running}
-          <p class="banner info">Construction de la timeline, de la fiche et scellement de l'archive…</p>
+          <p class="banner info">{t("Construction de la timeline, de la fiche et scellement de l'archive…")}</p>
         {/if}
         <div class="actions">
-          <button class="danger" onclick={() => Cancel()}>Annuler (aucune archive produite)</button>
+          <button class="danger" onclick={() => Cancel()}>{t('Annuler (aucune archive produite)')}</button>
         </div>
       </section>
     {:else if step === 4 && outcome}
       <section class="card">
-        <h2>5. Résultat</h2>
+        <h2>5. {t('Résultat')}</h2>
         {#if outcome.partial}
           <div class="banner warn">
-            <b>Collecte partielle.</b>
-            <ul>{#each outcome.reasons ?? [] as r}<li>{r}</li>{/each}</ul>
+            <b>{t('Collecte partielle.')}</b>
+            <ul>{#each outcome.reasons ?? [] as r}<li>{t(r)}</li>{/each}</ul>
           </div>
         {:else}
-          <div class="banner ok">Collecte complète, archive scellée en {duration(outcome.durationMs)}.</div>
+          <div class="banner ok">{t('Collecte complète, archive scellée en {duree}.', { duree: duration(outcome.durationMs) })}</div>
         {/if}
         <div class="hashbox">
-          <div class="hint">Empreinte SHA-256 de l'archive — à reporter sur la fiche et à comparer à réception</div>
+          <div class="hint">{t("Empreinte SHA-256 de l'archive — à reporter sur la fiche et à comparer à réception")}</div>
           <div class="hash mono">{#each groupHash(outcome.result.ArchiveSHA256) as g}<span>{g}</span>{/each}</div>
         </div>
         <dl class="recap">
-          <dt>Archive</dt><dd class="mono">{outcome.result.ArchivePath} ({bytes(outcome.result.ArchiveSize)})</dd>
-          <dt>Empreinte</dt><dd class="mono">{outcome.result.SidecarPath}</dd>
-          <dt>Fiche</dt><dd class="mono">{outcome.fichePath}</dd>
-          <dt>Signature</dt><dd>clé <span class="mono">{outcome.result.SigningKeyID}</span>{outcome.result.EphemeralKey ? ' (éphémère : la fiche imprimée fait foi)' : ''}</dd>
-          <dt>Fichiers scellés</dt><dd>{outcome.result.Files}</dd>
+          <dt>{t('Archive')}</dt><dd class="mono">{outcome.result.ArchivePath} ({bytes(outcome.result.ArchiveSize)})</dd>
+          <dt>{t('Empreinte')}</dt><dd class="mono">{outcome.result.SidecarPath}</dd>
+          <dt>{t('Fiche')}</dt><dd class="mono">{outcome.fichePath}</dd>
+          <dt>{t('Signature')}</dt><dd>{t('clé')} <span class="mono">{outcome.result.SigningKeyID}</span>{outcome.result.EphemeralKey ? ' (' + t('éphémère : la fiche imprimée fait foi') + ')' : ''}</dd>
+          <dt>{t('Fichiers scellés')}</dt><dd>{outcome.result.Files}</dd>
         </dl>
         <div class="actions left">
-          <button class="primary" onclick={openFiche}>Imprimer la fiche</button>
+          <button class="primary" onclick={openFiche}>{t('Imprimer la fiche')}</button>
         </div>
 
-        <h3>Aperçu de la timeline</h3>
+        <h3>{t('Aperçu de la timeline')}</h3>
         <p class="hint">
-          {outcome.timelineCount} événements, {outcome.summary.inWindow} dans la fenêtre ;
-          <b style="color:var(--danger)">{outcome.summary.suspicious} suspect(s)</b>, {outcome.summary.toCheck} à vérifier.
-          Un marquage est une aide au tri, pas un verdict. La timeline complète (timeline.html) est dans l'archive.
+          {t('{n} événements, {f} dans la fenêtre ;', { n: outcome.timelineCount, f: outcome.summary.inWindow })}
+          <b style="color:var(--danger)">{t('{n} suspect(s)', { n: outcome.summary.suspicious })}</b>, {t('{n} à vérifier.', { n: outcome.summary.toCheck })}
+          {t("Un marquage est une aide au tri, pas un verdict. La timeline complète (timeline.html) est dans l'archive.")}
         </p>
         {#if outcome.summary.top?.length}
           <table class="tl">
-            <thead><tr><th>Horodatage</th><th>Source</th><th>Description</th><th>Marquage</th></tr></thead>
+            <thead><tr><th>{t('Horodatage')}</th><th>{t('Source')}</th><th>{t('Description')}</th><th>{t('Marquage')}</th></tr></thead>
             <tbody>
               {#each outcome.summary.top as e}
                 <tr>
                   <td class="mono nowrap">{utc(e.horodatage_utc)}</td>
                   <td>{e.source}</td>
                   <td>{e.description}{#if e.raisons?.length}<div class="reasons">⚑ {e.raisons.join(' · ')}</div>{/if}</td>
-                  <td><span class="badge {e.marquage}">{e.marquage === 'a_verifier' ? 'à vérifier' : e.marquage}</span></td>
+                  <td><span class="badge {e.marquage}">{e.marquage === 'a_verifier' ? t('à vérifier') : t(e.marquage)}</span></td>
                 </tr>
               {/each}
             </tbody>
           </table>
         {:else}
-          <p class="banner ok">Aucun élément marqué.</p>
+          <p class="banner ok">{t('Aucun élément marqué.')}</p>
         {/if}
         <details>
-          <summary>Détail des collecteurs</summary>
+          <summary>{t('Détail des collecteurs')}</summary>
           <table class="tl">
             <tbody>
               {#each outcome.statuses as s}
-                <tr><td>{s.tier}</td><td>{s.name}</td><td>{stateLabel[s.result] ?? s.result}</td><td>{duration(s.duration_ms)}</td><td>{s.files} fichier(s)</td><td class="hint">{s.error ?? ''}</td></tr>
+                <tr><td>{s.tier}</td><td>{s.name}</td><td>{t(stateLabel[s.result] ?? s.result)}</td><td>{duration(s.duration_ms)}</td><td>{t('{n} fichier(s)', { n: s.files })}</td><td class="hint">{s.error ?? ''}</td></tr>
               {/each}
             </tbody>
           </table>
         </details>
         <div class="actions">
-          <button onclick={reset}>Nouvelle collecte</button>
-          <button onclick={() => Quit()}>Quitter</button>
+          <button onclick={reset}>{t('Nouvelle collecte')}</button>
+          <button onclick={() => Quit()}>{t('Quitter')}</button>
         </div>
       </section>
     {/if}

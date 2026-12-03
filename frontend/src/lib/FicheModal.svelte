@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from './i18n.svelte'
   let { html, onclose }: { html: string; onclose: () => void } = $props()
   let frame: HTMLIFrameElement
 
@@ -15,16 +16,16 @@
 <svelte:window onkeydown={onkey} />
 
 <div class="backdrop" role="presentation" onclick={onclose}></div>
-<div class="modal" role="dialog" aria-modal="true" aria-label="Fiche de scellé">
+<div class="modal" role="dialog" aria-modal="true" aria-label={t('Fiche de scellé')}>
   <div class="bar">
-    <b>Fiche de scellé</b>
+    <b>{t('Fiche de scellé')}</b>
     <div>
-      <button class="primary" onclick={print}>Imprimer</button>
-      <button onclick={onclose}>Fermer</button>
+      <button class="primary" onclick={print}>{t('Imprimer')}</button>
+      <button onclick={onclose}>{t('Fermer')}</button>
     </div>
   </div>
   <!-- No script in the sheet; same-origin only so that the parent can call print(). -->
-  <iframe bind:this={frame} title="Fiche de scellé" srcdoc={html} sandbox="allow-same-origin allow-modals"></iframe>
+  <iframe bind:this={frame} title={t('Fiche de scellé')} srcdoc={html} sandbox="allow-same-origin allow-modals"></iframe>
 </div>
 
 <style>

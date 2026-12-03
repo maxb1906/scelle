@@ -46,6 +46,10 @@ scelle keygen --out trousse --label "Client ACME"
 
 Sans trousse, l'archive est chiffrée par mot de passe (age/scrypt, 12 caractères minimum).
 
+Interface en **français, néerlandais et anglais** (boutons FR / NL / EN en haut à droite ; langue de Windows par
+défaut, choix mémorisé). Les rapports natifs (fiche, timeline) restent en français. Nederlandstalige samenvatting :
+[README.nl.md](README.nl.md).
+
 ## Garanties
 
 - Aucune écriture dans le registre. Aucun service, pilote ni tâche créé. Aucun journal modifié. Aucune requête réseau

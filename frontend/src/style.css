@@ -144,3 +144,8 @@ label {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* Choix de la langue (FR / NL / EN) */
+.langs { display: flex; gap: 2px; margin-left: auto; margin-right: 12px; }
+.langs button { padding: 2px 8px; font-size: 12px; min-width: 0; }
+.langs button.selected { font-weight: 700; text-decoration: underline; }
