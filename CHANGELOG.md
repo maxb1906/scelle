@@ -4,6 +4,14 @@
 
 - Scellé moves to the **Établi** intervention suite (repository unchanged).
 - Suite contract **v2** (`github.com/maxb1906/socle/v2`): `result.json` v2 (journal, ticket), FR/NL/EN texts.
+- **Linux version (CLI only)**, linux/amd64 and linux/arm64 (`make linux`): system (os-release, kernel, uptime,
+  utmp sessions), network (`/proc/net/tcp*`/`udp*` with owning PID via socket inodes, ARP, routes, interfaces, hosts,
+  resolv.conf), processes (`/proc/<pid>`: PPID, user, command line, exe incl. deleted images, SHA-256, start time),
+  Linux persistence (cron, systemd units outside packages, rc.local, ld.so.preload, authorized_keys, shell profiles,
+  kernel modules) and logs (auth/secure/syslog/messages/audit/wtmp/btmp copied, SSH/sudo/account events in the
+  timeline, shell histories). Linux heuristics: deleted or /tmp-hosted executables, `curl|wget … | sh`, reverse
+  shells, non-empty ld.so.preload, SSH key changed in the window. journald binary files: gap in v1. Collectors read
+  below `SCELLE_PROCROOT` for fixture tests. The GUI is Windows-only (`gui.go`, `app.go` tagged `windows`).
 - **CLI exit codes aligned on contract v2** (breaking for scripts): 0 success, 2 verification failed
   (was 3), 3 execution error (was 1), 4 partial collection (was 2), 7 usage error (was 1).
 

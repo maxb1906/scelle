@@ -21,10 +21,10 @@ import (
 	"github.com/maxb1906/scelle/internal/version"
 )
 
-const usage = `Scellé %s — collecteur d'artefacts volatils Windows (lecture seule)
+const usage = `Scellé %s — collecteur d'artefacts volatils Windows et Linux (lecture seule)
 
 Usage :
-  scelle                         interface graphique
+  scelle                         interface graphique (Windows)
   scelle collect --out E:\ [options]
   scelle verify  <archive.scelle> [--identity cle.agekey | --passphrase]
   scelle extract <archive.scelle> --out <dossier> [--identity cle.agekey | --passphrase]

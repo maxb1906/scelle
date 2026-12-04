@@ -4,6 +4,7 @@ package network
 
 import (
 	"context"
+	"net"
 
 	"github.com/maxb1906/scelle/internal/collect"
 	"github.com/maxb1906/scelle/internal/seal"
@@ -42,4 +43,9 @@ func TCPState(s uint32) string {
 		return n
 	}
 	return "UNKNOWN"
+}
+
+func isLocal(addr string) bool {
+	ip := net.ParseIP(addr)
+	return ip == nil || ip.IsLoopback() || ip.IsUnspecified()
 }

@@ -79,6 +79,15 @@ scripts/release.sh            # build + SHA256SUMS (+ signature si SIGN_PFX est 
 
 Cibles : Windows 10/11 et Server 2016 à 2025, en amd64 et arm64. Sans WebView2 (Server), utiliser la CLI.
 
+## Version Linux (CLI)
+
+`make linux` produit `dist/scelle-linux-amd64` et `dist/scelle-linux-arm64` (statiques, sans interface graphique).
+`sudo ./scelle-linux-amd64 collect --out /media/usb --case 2026-042 --operator "M. B." --recipient age1…` collecte
+système, réseau (sockets avec PID), processus (y compris exécutables supprimés), persistance Linux (cron, systemd, rc.local,
+ld.so.preload, authorized_keys, profils shell, modules noyau), journaux texte et historiques shell, avec le même sceau
+(journal chaîné, SHA-256, signature, archive age, fiche, timeline). Sans root : collecte partielle signalée.
+Journal systemd binaire (journald) : non exporté en v1 (lacune signalée). Recette : `docs/RECETTE.md`.
+
 ## Mode suite (console Géomètre)
 
 `scelle suite info --json` et `scelle suite run --profile <id> --out <dossier> --data <dossier>` implémentent le [contrat suite v2](https://github.com/maxb1906/socle/blob/main/CONTRACT.md) : aucune fenêtre, événements NDJSON sur la sortie standard, rapports natifs et `result.json` dans `--out`, codes de sortie 0 à 8. C'est ainsi que les consoles [Établi](https://github.com/maxb1906/etabli) et [Géomètre](https://github.com/maxb1906/geometre) pilotent l'outil, en local ou à distance. La conformité est vérifiée en CI par le kit du socle.

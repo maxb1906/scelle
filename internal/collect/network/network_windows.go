@@ -289,11 +289,6 @@ func interfaces() ([]Interface, error) {
 	return out, nil
 }
 
-func isLocal(addr string) bool {
-	ip := net.ParseIP(addr)
-	return ip == nil || ip.IsLoopback() || ip.IsUnspecified()
-}
-
 func collectNetwork(ctx context.Context, out seal.Sink) error {
 	names := processNames()
 	var all []Conn

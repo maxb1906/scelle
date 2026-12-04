@@ -187,7 +187,7 @@ func Run(ctx context.Context, req Request, progress func(collect.Progress)) (*Ou
 	}
 
 	reasons := sess.Shared().Strings(collect.KeyPartial)
-	if !elevated {
+	if !elevated && runtime.GOOS == "windows" { // Linux: reason added by the system collector
 		reasons = append([]string{"exécution sans droits administrateur : Security.evtx, Prefetch, Amcache, lecture NTFS brute et DLL des processus protégés non collectés"}, reasons...)
 	}
 	for _, st := range statuses {

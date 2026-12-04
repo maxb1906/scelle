@@ -20,7 +20,7 @@ WINTAGS  := desktop,production,wv2runtime.error
 
 export CGO_ENABLED := 0
 
-.PHONY: build-all windows frontend winres release-check suite-check $(PLATFORMS)
+.PHONY: build-all windows linux frontend winres release-check suite-check $(PLATFORMS)
 
 ## windows : cible prioritaire (windows/amd64)
 windows: windows/amd64
@@ -41,3 +41,7 @@ frontend:
 ## winres : icône, manifeste et version de l'exe (rsrc_windows_*.syso)
 winres:
 	go run ./tools/winres -version $(VERSION) -name "Scellé" -exe scelle -desc "Scelle - live triage collector for Windows (read-only)"
+
+## linux : CLI seule (pas d'interface graphique) pour linux/amd64 et linux/arm64
+linux:
+	for a in amd64 arm64; do GOOS=linux GOARCH=$$a go build $(GOFLAGS) -ldflags "$(LDFLAGS)" -o $(DIST)/$(BINARY)-linux-$$a $(PKG) || exit 1; done
