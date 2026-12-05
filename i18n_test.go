@@ -16,17 +16,18 @@ func TestFrontendI18n(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var dict map[string]struct{ NL, EN string }
+	var dict map[string]struct{ NL, EN, DE string }
 	if err := json.Unmarshal(b, &dict); err != nil {
 		t.Fatal(err)
 	}
 	vars := regexp.MustCompile(`\{\w+\}`)
 	for k, v := range dict {
-		if v.NL == "" || v.EN == "" {
+		if v.NL == "" || v.EN == "" || v.DE == "" {
 			t.Errorf("%q: missing translation", k)
 		}
 		if strings.Join(vars.FindAllString(k, -1), "") != strings.Join(vars.FindAllString(v.NL, -1), "") ||
-			strings.Join(vars.FindAllString(k, -1), "") != strings.Join(vars.FindAllString(v.EN, -1), "") {
+			strings.Join(vars.FindAllString(k, -1), "") != strings.Join(vars.FindAllString(v.EN, -1), "") ||
+			strings.Join(vars.FindAllString(k, -1), "") != strings.Join(vars.FindAllString(v.DE, -1), "") {
 			t.Errorf("%q: variables differ", k)
 		}
 	}

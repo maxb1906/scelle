@@ -17,7 +17,7 @@
   import { t, lang, setLang, type Lang } from './lib/i18n.svelte'
 
   const steps = ['Dossier', 'Destination', 'Profil', 'Collecte', 'Résultat']
-  const langs: Lang[] = ['fr', 'nl', 'en']
+  const langs: Lang[] = ['fr', 'nl', 'en', 'de']
   let step = $state(0)
   let env = $state<EnvInfo | null>(null)
   let error = $state('')

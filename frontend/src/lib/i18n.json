@@ -1,473 +1,591 @@
 {
  "24 h": {
+  "de": "24 h",
   "en": "24 h",
   "nl": "24 u"
  },
  "48 h": {
+  "de": "48 h",
   "en": "48 h",
   "nl": "48 u"
  },
  "6 h": {
+  "de": "6 h",
   "en": "6 h",
   "nl": "6 u"
  },
  "7 jours": {
+  "de": "7 Tage",
   "en": "7 days",
   "nl": "7 dagen"
  },
  "Administrateur": {
+  "de": "Administrator",
   "en": "Administrator",
   "nl": "Beheerder"
  },
  "Alerte antivirus, clic sur une pièce jointe, processus inconnu…": {
+  "de": "Antivirus-Warnung, Klick auf einen Anhang, unbekannter Prozess…",
   "en": "Antivirus alert, click on an attachment, unknown process…",
   "nl": "Antivirusmelding, klik op een bijlage, onbekend proces…"
  },
  "Amovible": {
+  "de": "Wechseldatenträger",
   "en": "Removable",
   "nl": "Verwisselbaar"
  },
  "Annuler (aucune archive produite)": {
+  "de": "Abbrechen (kein Archiv erzeugt)",
   "en": "Cancel (no archive produced)",
   "nl": "Annuleren (geen archief aangemaakt)"
  },
  "Aperçu de la timeline": {
+  "de": "Vorschau der Zeitleiste",
   "en": "Timeline preview",
   "nl": "Voorbeeld van de tijdlijn"
  },
  "Archive": {
+  "de": "Archiv",
   "en": "Archive",
   "nl": "Archief"
  },
  "Attention : moins de 512 Mo libres.": {
+  "de": "Achtung: weniger als 512 MB frei.",
   "en": "Warning: less than 512 MB free.",
   "nl": "Let op: minder dan 512 MB vrij."
  },
  "Aucun élément marqué.": {
+  "de": "Kein markiertes Element.",
   "en": "No marked item.",
   "nl": "Geen gemarkeerd element."
  },
  "Aucune trousse": {
+  "de": "Kein Schlüssel",
   "en": "No kit",
   "nl": "Geen kit"
  },
  "Cache DNS": {
+  "de": "DNS-Cache",
   "en": "DNS cache",
   "nl": "DNS-cache"
  },
  "Ces informations figurent dans le manifeste, le journal chaîné et la fiche de scellé.": {
+  "de": "Diese Angaben erscheinen im Manifest, im verketteten Protokoll und im Siegelblatt.",
   "en": "This information appears in the manifest, the chained log and the seal sheet.",
   "nl": "Deze gegevens staan in het manifest, het geketende logboek en de verzegelingsfiche."
  },
  "Chiffrement": {
+  "de": "Verschlüsselung",
   "en": "Encryption",
   "nl": "Versleuteling"
  },
  "Choisir un dossier de sortie.": {
+  "de": "Einen Ausgabeordner wählen.",
   "en": "Choose an output folder.",
   "nl": "Kies een uitvoermap."
  },
  "Choisir un support externe (clé USB, disque externe, partage réseau). Rien n'est écrit sur le volume système de la machine analysée.": {
+  "de": "Einen externen Datenträger wählen (USB-Stick, externe Festplatte, Netzwerkfreigabe). Auf das Systemvolume des untersuchten Rechners wird nichts geschrieben.",
   "en": "Choose external media (USB stick, external disk, network share). Nothing is written to the system volume of the machine under analysis.",
   "nl": "Kies een externe drager (USB-stick, externe schijf, netwerkshare). Er wordt niets geschreven op het systeemvolume van de onderzochte computer."
  },
  "Collecte": {
+  "de": "Erfassung",
   "en": "Collection",
   "nl": "Verzameling"
  },
  "Collecte complète, archive scellée en {duree}.": {
+  "de": "Vollständige Erfassung, Archiv in {duree} versiegelt.",
   "en": "Complete collection, archive sealed in {duree}.",
   "nl": "Volledige verzameling, archief verzegeld in {duree}."
  },
  "Collecte en cours": {
+  "de": "Erfassung läuft",
   "en": "Collection in progress",
   "nl": "Verzameling bezig"
  },
  "Collecte partielle.": {
+  "de": "Teilweise Erfassung.",
   "en": "Partial collection.",
   "nl": "Gedeeltelijke verzameling."
  },
  "Complet": {
+  "de": "Vollständig",
   "en": "Full",
   "nl": "Volledig"
  },
  "Confirmation": {
+  "de": "Bestätigung",
   "en": "Confirmation",
   "nl": "Bevestiging"
  },
  "Construction de la timeline, de la fiche et scellement de l'archive…": {
+  "de": "Zeitleiste und Blatt werden erstellt, Archiv wird versiegelt…",
   "en": "Building the timeline and the sheet, sealing the archive…",
   "nl": "Tijdlijn, fiche en verzegeling van het archief worden opgebouwd…"
  },
  "Continuer": {
+  "de": "Weiter",
   "en": "Continue",
   "nl": "Doorgaan"
  },
  "Description": {
+  "de": "Beschreibung",
   "en": "Description",
   "nl": "Beschrijving"
  },
  "Destination": {
+  "de": "Ziel",
   "en": "Destination",
   "nl": "Bestemming"
  },
  "Disque": {
+  "de": "Festplatte",
   "en": "Disk",
   "nl": "Schijf"
  },
  "Dossier": {
+  "de": "Fall",
   "en": "Case",
   "nl": "Dossier"
  },
  "Dossier de sortie": {
+  "de": "Ausgabeordner",
   "en": "Output folder",
   "nl": "Uitvoermap"
  },
  "Droits": {
+  "de": "Rechte",
   "en": "Rights",
   "nl": "Rechten"
  },
  "Décalage de l'horloge de la machine :": {
+  "de": "Abweichung der Uhr des Rechners:",
   "en": "Offset of the machine's clock:",
   "nl": "Afwijking van de klok van de computer:"
  },
  "Détail des collecteurs": {
+  "de": "Einzelheiten der Erfasser",
   "en": "Collector details",
   "nl": "Details van de collectors"
  },
  "Empreinte": {
+  "de": "Fingerabdruck",
   "en": "Fingerprint",
   "nl": "Vingerafdruk"
  },
  "Empreinte SHA-256 de l'archive — à reporter sur la fiche et à comparer à réception": {
+  "de": "SHA-256-Fingerabdruck des Archivs — auf das Blatt übertragen und beim Empfang vergleichen",
   "en": "SHA-256 fingerprint of the archive — copy it onto the sheet and compare on receipt",
   "nl": "SHA-256-vingerafdruk van het archief — over te nemen op de fiche en te vergelijken bij ontvangst"
  },
  "Encore {n} caractère(s).": {
+  "de": "Noch {n} Zeichen.",
   "en": "{n} more character(s).",
   "nl": "Nog {n} teken(s)."
  },
  "Fenêtre de la timeline et des journaux": {
+  "de": "Zeitleiste und Protokollfenster",
   "en": "Timeline and log window",
   "nl": "Venster van de tijdlijn en de logboeken"
  },
  "Fermer": {
+  "de": "Schließen",
   "en": "Close",
   "nl": "Sluiten"
  },
  "Fiche": {
+  "de": "Blatt",
   "en": "Sheet",
   "nl": "Fiche"
  },
  "Fiche de scellé": {
+  "de": "Siegelblatt",
   "en": "Seal sheet",
   "nl": "Verzegelingsfiche"
  },
  "Fichiers scellés": {
+  "de": "Versiegelte Dateien",
   "en": "Sealed files",
   "nl": "Verzegelde bestanden"
  },
  "Figer l'état d'une machine Windows en quelques secondes, sans y toucher.": {
+  "de": "Den Zustand eines Windows-Rechners in Sekunden einfrieren, ohne ihn zu verändern.",
   "en": "Freeze the state of a Windows machine in seconds, without touching it.",
   "nl": "De toestand van een Windows-computer in enkele seconden vastleggen, zonder eraan te raken."
  },
  "Forcer l'écriture sur le volume système (déconseillé, consigné dans le manifeste)": {
+  "de": "Schreiben auf das Systemvolume erzwingen (nicht empfohlen, im Manifest vermerkt)",
   "en": "Force writing to the system volume (not recommended, recorded in the manifest)",
   "nl": "Schrijven op het systeemvolume afdwingen (afgeraden, vastgelegd in het manifest)"
  },
  "Heure de référence": {
+  "de": "Referenzzeit",
   "en": "Reference time",
   "nl": "Referentietijd"
  },
  "Horodatage": {
+  "de": "Zeitstempel",
   "en": "Timestamp",
   "nl": "Tijdstempel"
  },
  "Imprimer": {
+  "de": "Drucken",
   "en": "Print",
   "nl": "Afdrukken"
  },
  "Imprimer la fiche": {
+  "de": "Das Blatt drucken",
   "en": "Print the sheet",
   "nl": "De fiche afdrukken"
  },
  "Journaux": {
+  "de": "Protokolle",
   "en": "Logs",
   "nl": "Logboeken"
  },
  "L'archive contient des données personnelles (comptes, historique DNS, lignes de commande). Elle est toujours chiffrée et n'est jamais envoyée automatiquement.": {
+  "de": "Das Archiv enthält personenbezogene Daten (Konten, DNS-Verlauf, Befehlszeilen). Es ist immer verschlüsselt und wird nie automatisch gesendet.",
   "en": "The archive contains personal data (accounts, DNS history, command lines). It is always encrypted and never sent automatically.",
   "nl": "Het archief bevat persoonsgegevens (accounts, DNS-geschiedenis, opdrachtregels). Het is altijd versleuteld en wordt nooit automatisch verzonden."
  },
  "Lancer la collecte": {
+  "de": "Erfassung starten",
   "en": "Start the collection",
   "nl": "De verzameling starten"
  },
  "Les mots de passe diffèrent.": {
+  "de": "Die Kennwörter stimmen nicht überein.",
   "en": "The passwords differ.",
   "nl": "De wachtwoorden verschillen."
  },
  "Marquage": {
+  "de": "Markierung",
   "en": "Marking",
   "nl": "Markering"
  },
  "Mot de passe (12 caractères min.)": {
+  "de": "Kennwort (mindestens 12 Zeichen)",
   "en": "Password (12 characters min.)",
   "nl": "Wachtwoord (min. 12 tekens)"
  },
  "Motif": {
+  "de": "Grund",
   "en": "Reason",
   "nl": "Reden"
  },
  "Nom Prénom": {
+  "de": "Nachname Vorname",
   "en": "Last name First name",
   "nl": "Naam Voornaam"
  },
  "Non administrateur": {
+  "de": "Kein Administrator",
   "en": "Not administrator",
   "nl": "Geen beheerder"
  },
  "Nouvelle collecte": {
+  "de": "Neue Erfassung",
   "en": "New collection",
   "nl": "Nieuwe verzameling"
  },
  "N° de dossier": {
+  "de": "Fallnummer",
   "en": "Case number",
   "nl": "Dossiernummer"
  },
  "Opérateur": {
+  "de": "Bediener",
   "en": "Operator",
   "nl": "Operator"
  },
  "Ordre de volatilité (RFC 3227) : le plus volatil d'abord. Chaque collecteur a un délai maximal ; une erreur n'arrête pas la collecte.": {
+  "de": "Reihenfolge der Flüchtigkeit (RFC 3227): das Flüchtigste zuerst. Jeder Erfasser hat eine Höchstdauer; ein Fehler hält die Erfassung nicht an.",
   "en": "Order of volatility (RFC 3227): most volatile first. Each collector has a maximum duration; an error does not stop the collection.",
   "nl": "Volgorde van vluchtigheid (RFC 3227): het meest vluchtige eerst. Elke collector heeft een maximale duur; een fout stopt de verzameling niet."
  },
  "Persistance": {
+  "de": "Persistenz",
   "en": "Persistence",
   "nl": "Persistentie"
  },
  "Processus": {
+  "de": "Prozesse",
   "en": "Processes",
   "nl": "Processen"
  },
  "Prochaine minute": {
+  "de": "Nächste Minute",
   "en": "Next minute",
   "nl": "Volgende minuut"
  },
  "Profil": {
+  "de": "Profil",
   "en": "Profile",
   "nl": "Profiel"
  },
  "Pré-remplir avec la prochaine minute de l'horloge système": {
+  "de": "Mit der nächsten Minute der Systemuhr vorbelegen",
   "en": "Prefill with the next minute of the system clock",
   "nl": "Vooraf invullen met de volgende minuut van de systeemklok"
  },
  "Quitter": {
+  "de": "Beenden",
   "en": "Quit",
   "nl": "Afsluiten"
  },
  "Rapide": {
+  "de": "Schnell",
   "en": "Quick",
   "nl": "Snel"
  },
  "Relancer en administrateur": {
+  "de": "Als Administrator neu starten",
   "en": "Restart as administrator",
   "nl": "Opnieuw starten als beheerder"
  },
  "Retour": {
+  "de": "Zurück",
   "en": "Back",
   "nl": "Terug"
  },
  "Réseau": {
+  "de": "Netzwerk",
   "en": "Network",
   "nl": "Netwerk"
  },
  "Réseau et système": {
+  "de": "Netzwerk und System",
   "en": "Network and system",
   "nl": "Netwerk en systeem"
  },
  "Réseau, processus (images hachées et vérifiées), DNS, persistance, Prefetch, Shimcache, Amcache, journaux. DLL listées sans hachage.": {
+  "de": "Netzwerk, Prozesse (Abbilder gehasht und überprüft), DNS, Persistenz, Prefetch, Shimcache, Amcache, Protokolle. DLLs ohne Hash aufgelistet.",
   "en": "Network, processes (images hashed and verified), DNS, persistence, Prefetch, Shimcache, Amcache, logs. DLLs listed without hashing.",
   "nl": "Netwerk, processen (images gehasht en gecontroleerd), DNS, persistentie, Prefetch, Shimcache, Amcache, logboeken. DLL's opgesomd zonder hash."
  },
  "Résultat": {
+  "de": "Ergebnis",
   "en": "Result",
   "nl": "Resultaat"
  },
  "Saisir l'heure affichée par l'horloge fiable puis cliquer « Valider maintenant » à l'instant exact où elle s'affiche : Scellé calcule le décalage de l'horloge de la machine.": {
+  "de": "Die von der zuverlässigen Uhr angezeigte Zeit eingeben und genau in dem Moment, in dem sie erscheint, auf „Jetzt bestätigen“ klicken: Scellé berechnet die Abweichung der Uhr des Rechners.",
   "en": "Enter the time shown by the reliable clock, then click \"Confirm now\" at the exact moment it appears: Scellé computes the offset of the machine's clock.",
   "nl": "Voer de tijd in die de betrouwbare klok toont en klik op \"Nu bevestigen\" op het exacte moment dat die verschijnt: Scellé berekent de afwijking van de klok van de computer."
  },
  "Sans droits administrateur, Scellé ne peut pas relever le journal Security, le Prefetch, l'Amcache, les abonnements WMI ni les ruches des autres profils. La collecte sera signalée comme partielle.": {
+  "de": "Ohne Administratorrechte kann Scellé das Sicherheitsprotokoll, Prefetch, Amcache, WMI-Abonnements und die Hives anderer Profile nicht lesen. Die Erfassung wird als teilweise gemeldet.",
   "en": "Without administrator rights, Scellé cannot read the Security log, Prefetch, Amcache, WMI subscriptions or the hives of other profiles. The collection will be reported as partial.",
   "nl": "Zonder beheerdersrechten kan Scellé het Security-logboek, de Prefetch, de Amcache, de WMI-abonnementen en de registercomponenten van andere profielen niet uitlezen. De verzameling wordt als gedeeltelijk gemeld."
  },
  "Signature": {
+  "de": "Signatur",
   "en": "Signature",
   "nl": "Handtekening"
  },
  "Sortie": {
+  "de": "Ausgabe",
   "en": "Output",
   "nl": "Uitvoer"
  },
  "Source": {
+  "de": "Quelle",
   "en": "Source",
   "nl": "Bron"
  },
  "Sous-dossier": {
+  "de": "Unterordner",
   "en": "Subfolder",
   "nl": "Submap"
  },
  "Tout": {
+  "de": "Alle",
   "en": "All",
   "nl": "Alles"
  },
  "Tout le profil rapide + hachage et signature de chaque DLL chargée, vérification de tous les services, copie brute des ruches et de l'Amcache.": {
+  "de": "Alles aus dem Schnellprofil + Hash und Signatur jeder geladenen DLL, Prüfung aller Dienste, Rohkopie der Hives und des Amcache.",
   "en": "Everything in the quick profile + hash and signature of every loaded DLL, check of all services, raw copy of the hives and the Amcache.",
   "nl": "Het volledige snelle profiel + hash en handtekening van elke geladen DLL, controle van alle services, ruwe kopie van de registercomponenten en de Amcache."
  },
  "Traces d'exécution": {
+  "de": "Ausführungsspuren",
   "en": "Execution traces",
   "nl": "Uitvoeringssporen"
  },
  "Trousse": {
+  "de": "Schlüssel",
   "en": "Kit",
   "nl": "Kit"
  },
  "Un marquage est une aide au tri, pas un verdict. La timeline complète (timeline.html) est dans l'archive.": {
+  "de": "Eine Markierung ist eine Sortierhilfe, kein Urteil. Die vollständige Zeitleiste (timeline.html) befindet sich im Archiv.",
   "en": "A marking is a sorting aid, not a verdict. The full timeline (timeline.html) is in the archive.",
   "nl": "Een markering is een hulp bij het sorteren, geen oordeel. De volledige tijdlijn (timeline.html) zit in het archief."
  },
  "Valider maintenant": {
+  "de": "Jetzt bestätigen",
   "en": "Confirm now",
   "nl": "Nu bevestigen"
  },
  "Volume système": {
+  "de": "Systemvolume",
   "en": "System volume",
   "nl": "Systeemvolume"
  },
  "Volume système de la machine analysée : écrire ici modifierait les traces. Utiliser une clé USB ou un partage.": {
+  "de": "Systemvolume des untersuchten Rechners: Schreiben hier würde die Spuren verändern. Einen USB-Stick oder eine Freigabe verwenden.",
   "en": "System volume of the machine under analysis: writing here would alter the traces. Use a USB stick or a share.",
   "nl": "Systeemvolume van de onderzochte computer: hier schrijven zou de sporen wijzigen. Gebruik een USB-stick of een share."
  },
  "administrateur": {
+  "de": "Administrator",
   "en": "administrator",
   "nl": "beheerder"
  },
  "age, clé publique de l'analyste": {
+  "de": "age, öffentlicher Schlüssel des Analysten",
   "en": "age, analyst's public key",
   "nl": "age, openbare sleutel van de analist"
  },
  "age, mot de passe": {
+  "de": "age, Kennwort",
   "en": "age, password",
   "nl": "age, wachtwoord"
  },
  "archive chiffrée pour {n} destinataire(s) age": {
+  "de": "Archiv für {n} age-Empfänger verschlüsselt",
   "en": "archive encrypted for {n} age recipient(s)",
   "nl": "archief versleuteld voor {n} age-ontvanger(s)"
  },
  "clé": {
+  "de": "Schlüssel",
   "en": "key",
   "nl": "sleutel"
  },
  "dossier": {
+  "de": "Fall",
   "en": "case",
   "nl": "dossier"
  },
  "délai dépassé": {
+  "de": "Zeit überschritten",
   "en": "timed out",
   "nl": "tijd overschreden"
  },
  "en attente": {
+  "de": "wartend",
   "en": "waiting",
   "nl": "wachtend"
  },
  "en cours": {
+  "de": "läuft",
   "en": "running",
   "nl": "bezig"
  },
  "erreur": {
+  "de": "Fehler",
   "en": "error",
   "nl": "fout"
  },
  "exécution sans droits administrateur : Security.evtx, Prefetch, Amcache, lecture NTFS brute et DLL des processus protégés non collectés": {
+  "de": "ohne Administratorrechte ausgeführt: Security.evtx, Prefetch, Amcache, rohes NTFS-Lesen und DLLs geschützter Prozesse nicht erfasst",
   "en": "run without administrator rights: Security.evtx, Prefetch, Amcache, raw NTFS read and DLLs of protected processes not collected",
   "nl": "uitvoering zonder beheerdersrechten: Security.evtx, Prefetch, Amcache, ruwe NTFS-lezing en DLL's van beschermde processen niet verzameld"
  },
  "facultatif": {
+  "de": "optional",
   "en": "optional",
   "nl": "optioneel"
  },
  "facultatif : lue sur une horloge fiable, téléphone ou montre": {
+  "de": "optional: von einer zuverlässigen Uhr, einem Telefon oder einer Armbanduhr ablesen",
   "en": "optional: read from a reliable clock, phone or watch",
   "nl": "optioneel: afgelezen van een betrouwbare klok, telefoon of horloge"
  },
  "horloge à corriger lors de l'analyse.": {
+  "de": "Uhr bei der Analyse zu korrigieren.",
   "en": "clock to be corrected during analysis.",
   "nl": "klok te corrigeren bij de analyse."
  },
  "l'archive sera chiffrée par mot de passe (age/scrypt). Ce mot de passe devra être transmis à l'analyste par un autre canal.": {
+  "de": "Das Archiv wird mit einem Kennwort verschlüsselt (age/scrypt). Dieses Kennwort muss dem Analysten über einen anderen Kanal übermittelt werden.",
   "en": "the archive will be encrypted with a password (age/scrypt). This password must be given to the analyst through another channel.",
   "nl": "het archief wordt versleuteld met een wachtwoord (age/scrypt). Dit wachtwoord moet via een ander kanaal aan de analist worden bezorgd."
  },
  "manifeste signé par la clé": {
+  "de": "Manifest signiert mit dem Schlüssel",
   "en": "manifest signed with the key",
   "nl": "manifest ondertekend met de sleutel"
  },
  "non administrateur (collecte partielle)": {
+  "de": "kein Administrator (teilweise Erfassung)",
   "en": "not administrator (partial collection)",
   "nl": "geen beheerder (gedeeltelijke verzameling)"
  },
  "non exécuté": {
+  "de": "nicht ausgeführt",
   "en": "not run",
   "nl": "niet uitgevoerd"
  },
  "quelques minutes": {
+  "de": "einige Minuten",
   "en": "a few minutes",
   "nl": "enkele minuten"
  },
  "suspect": {
+  "de": "verdächtig",
   "en": "suspicious",
   "nl": "verdacht"
  },
  "terminé": {
+  "de": "fertig",
   "en": "done",
   "nl": "voltooid"
  },
  "{n} fichier(s)": {
+  "de": "{n} Datei(en)",
   "en": "{n} file(s)",
   "nl": "{n} bestand(en)"
  },
  "{n} suspect(s)": {
+  "de": "{n} verdächtig",
   "en": "{n} suspicious",
   "nl": "{n} verdacht(e)"
  },
  "{n} à vérifier.": {
+  "de": "{n} zu prüfen.",
   "en": "{n} to check.",
   "nl": "{n} te controleren."
  },
  "{n} événements, {f} dans la fenêtre ;": {
+  "de": "{n} Ereignisse, {f} im Fenster;",
   "en": "{n} events, {f} in the window;",
   "nl": "{n} gebeurtenissen, {f} in het venster;"
  },
  "{taille} libres": {
+  "de": "{taille} frei",
   "en": "{taille} free",
   "nl": "{taille} vrij"
  },
  "Étapes": {
+  "de": "Schritte",
   "en": "Steps",
   "nl": "Stappen"
  },
  "à côté de l'exécutable": {
+  "de": "neben dem Programm",
   "en": "next to the executable",
   "nl": "naast het uitvoerbare bestand"
  },
  "à vérifier": {
+  "de": "zu prüfen",
   "en": "to check",
   "nl": "te controleren"
  },
  "éphémère : la fiche imprimée fait foi": {
+  "de": "flüchtig: Das gedruckte Blatt ist maßgeblich",
   "en": "ephemeral: the printed sheet is authoritative",
   "nl": "tijdelijk: de afgedrukte fiche is bindend"
  }
